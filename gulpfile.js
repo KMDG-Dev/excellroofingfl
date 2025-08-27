@@ -43,61 +43,61 @@ gulp.task('sass', function () {
       cascade: false
     }))
     .pipe(sourcemaps.write('./'))
-    .pipe(gulp.dest('css')) // Outputs it in the css folder
+    .pipe(gulp.dest('dist/css')) // Outputs it in the css folder
     .pipe(browserSync.stream());
 });
 
 // Compile JavaScript
-// gulp.task('js', function (done) {
-//
-//   const sourcePath = './src/js/';
-//
-//   const files = [
-//     {name: "app", path: 'app.js'},
-//   ];
-//
-//   const tasks = files.map(function (file) {
-//     log(`Compiling: [${file.name}] ${sourcePath}${file.path}`);
-//
-//     let entry = {};
-//     entry[file.name] = sourcePath + file.path;
-//
-//     return gulp.src(sourcePath + file.path)
-//       .pipe(webpack({
-//         devtool: 'source-map',
-//         entry: entry,
-//         output: {
-//           filename: `${file.name}.min.js`,
-//         },
-//         module: {
-//           rules: [
-//             {
-//               test: /\.m?js$/,
-//               exclude: /(node_modules|bower_components)/,
-//               use: {
-//                 loader: 'babel-loader',
-//                 options: {
-//                   presets: ['@babel/preset-env']
-//                 }
-//               }
-//             }
-//           ]
-//         }
-//       }, compiler, function (err, stats) {
-//         /* Use stats to do more things if needed */
-//         if (err) {
-//           log(err);
-//           browserSync.notify(err, 3000);
-//           this.emit('end');
-//           done();
-//         }
-//       }))
-//       .pipe(gulp.dest('/js/'))
-//       .pipe(browserSync.stream());
-//   });
-//
-//   return merge(tasks);
-// });
+gulp.task('js', function (done) {
+
+  const sourcePath = './src/js/';
+
+  const files = [
+    {name: "app", path: 'app.js'},
+  ];
+
+  const tasks = files.map(function (file) {
+    log(`Compiling: [${file.name}] ${sourcePath}${file.path}`);
+
+    let entry = {};
+    entry[file.name] = sourcePath + file.path;
+
+    return gulp.src(sourcePath + file.path)
+      .pipe(webpack({
+        devtool: 'source-map',
+        entry: entry,
+        output: {
+          filename: `${file.name}.min.js`,
+        },
+        module: {
+          rules: [
+            {
+              test: /\.m?js$/,
+              exclude: /(node_modules|bower_components)/,
+              use: {
+                loader: 'babel-loader',
+                options: {
+                  presets: ['@babel/preset-env']
+                }
+              }
+            }
+          ]
+        }
+      }, compiler, function (err, stats) {
+        /* Use stats to do more things if needed */
+        if (err) {
+          log(err);
+          browserSync.notify(err, 3000);
+          this.emit('end');
+          done();
+        }
+      }))
+      .pipe(gulp.dest('dist/js'))
+      .pipe(browserSync.stream());
+  });
+
+  return merge(tasks);
+});
 
 
 // Watchers
