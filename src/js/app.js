@@ -2,7 +2,7 @@ import Utils from './utils.class';
 const siteTop = 1; // Trigger on any scrolling
 
 (function ($) {
-  const scrollOffset = 150;
+  const scrollOffset = $("header").height();
   const scrollSpeed = 750;
 
   $(document).on("scroll",  Utils.debounce(100, true, function () {
@@ -13,6 +13,12 @@ const siteTop = 1; // Trigger on any scrolling
       $('.site_header').removeClass('scrolled');
     }
   }));
+
+  if (location.hash) {
+    setTimeout(function () {
+      Utils.scrollToHash(location.hash, null, scrollOffset, scrollSpeed);
+    }, 300);
+  }
 
   $(window).on('hashchange', function (e) {
     Utils.log("Scroll to Section Ready");
