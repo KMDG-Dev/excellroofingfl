@@ -21,22 +21,8 @@ const siteTop = 1; // Trigger on any scrolling
   }
 
   $(window).on('hashchange', function (e) {
-    Utils.log("Scroll to Section Ready");
-
     if (location.hash) {
       if (Utils.scrollToHash(location.hash, null, scrollOffset, scrollSpeed)) {
-        e.preventDefault();
-      }
-    }
-  });
-
-  $('a').on('click', function (e) {
-    let $el = $(this);
-
-    if ($el.attr('href') && $el.attr('href').search('#') === 0) {
-      let hash = $el[0].hash;
-
-      if (Utils.scrollToHash(hash, null, scrollOffset, scrollSpeed)) {
         e.preventDefault();
       }
     }
